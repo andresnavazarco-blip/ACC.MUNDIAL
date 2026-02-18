@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Despliegue – ACC Mundial</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --lavender: #DDD6F3;
+    --mint: #D4EDE1;
+    --peach: #FADDCC;
+    --blush: #F2DEDE;
+    --slate: #3D3D4E;
+    --muted: #7C7C90;
+    --border: #E8E3DC;
+    --white: #fff;
+    --accent: #B5A4E0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--slate); padding: 2rem; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2.5rem; }
+
+  .step {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .step.s1::before { background: var(--lavender); }
+  .step.s2::before { background: var(--peach); }
+  .step.s3::before { background: var(--mint); }
+  .step.s4::before { background: var(--blush); }
+  .step.s5::before { background: var(--accent); }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .s1 .step-num { background: var(--lavender); color: #5a4a9e; }
+  .s2 .step-num { background: var(--peach); color: #b06040; }
+  .s3 .step-num { background: var(--mint); color: #2e7a55; }
+  .s4 .step-num { background: var(--blush); color: #a04040; }
+  .s5 .step-num { background: var(--lavender); color: #5a4a9e; }
+
+  .step-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .step-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+
+  code, .cmd {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .cmd-block {
+    background: #2a2a38;
+    color: #e8e3ff;
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    margin: 0.5rem 0;
+    position: relative;
+  }
+  .cmd-block .prompt { color: #6DB98A; user-select: none; }
+  .cmd-line { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .cmd-line:last-child { margin-bottom: 0; }
+
+  .note {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 0.8rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .file-list {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.83rem;
+    color: var(--slate);
+    line-height: 2;
+    margin: 0.5rem 0;
+  }
+  .file-list .folder { color: var(--accent); font-weight: 600; }
+  .file-list .file { color: var(--slate); }
+
+  .badge {
+    display: inline-block;
+    background: var(--mint);
+    color: #2e7a55;
+    border-radius: 50px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .success-box {
+    background: linear-gradient(135deg, var(--mint), var(--lavender));
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .success-box h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .success-box p { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+  .url-example {
+    display: inline-block;
+    background: white;
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 0.8rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Guía de Despliegue 🚀</h1>
+  <p class="subtitle">Sube tu portal ACC Mundial a Fly.io en 5 pasos. Windows · ~15 minutos</p>
+
+  <!-- STEP 1 -->
+  <div class="step s1">
+    <div class="step-num">1</div>
+    <div class="step-title">Descarga los archivos del proyecto</div>
+    <div class="step-desc">Descarga el ZIP que te compartí y descomprímelo en una carpeta fácil de encontrar, por ejemplo en tu Escritorio o en <code>C:\proyectos\acc-mundial</code>.</div>
+    <div class="file-list">
+      <div><span class="folder">📁 acc-mundial/</span></div>
+      <div>&nbsp;&nbsp;├── <span class="file">index.html</span> &nbsp;← el portal</div>
+      <div>&nbsp;&nbsp;├── <span class="file">Dockerfile</span> &nbsp;← instrucciones para el servidor</div>
+      <div>&nbsp;&nbsp;├── <span class="file">fly.toml</span> &nbsp;← configuración de Fly.io</div>
+      <div>&nbsp;&nbsp;└── <span class="file">README.md</span></div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step s2">
+    <div class="step-num">2</div>
+    <div class="step-title">Sube el proyecto a GitHub</div>
+    <div class="step-desc">Ve a <strong>github.com</strong>, crea un repositorio nuevo llamado <code>acc-mundial</code> (público o privado, da igual). Luego abre <strong>PowerShell</strong> o <strong>CMD</strong> en la carpeta del proyecto y ejecuta:</div>
+    <div class="cmd-block">
+      <div class="cmd-line"><span class="prompt">$</span><span>git init</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>git add .</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>git commit -m "primer commit"</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>git remote add origin https://github.com/TU_USUARIO/acc-mundial.git</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>git push -u origin main</span></div>
+    </div>
+    <div class="note">💡 Cambia <code>TU_USUARIO</code> por tu usuario real de GitHub. Lo encuentras en la URL cuando creas el repo.</div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step s3">
+    <div class="step-num">3</div>
+    <div class="step-title">Instala flyctl <span class="badge">solo una vez</span></div>
+    <div class="step-desc">Abre PowerShell <strong>como administrador</strong> y pega este comando. Es el CLI oficial de Fly.io:</div>
+    <div class="cmd-block">
+      <div class="cmd-line"><span class="prompt">$</span><span>iwr https://fly.io/install.ps1 -useb | iex</span></div>
+    </div>
+    <div class="note">⏳ Espera a que termine (puede tardar 1-2 min). Luego <strong>cierra y abre PowerShell de nuevo</strong> para que se actualice el PATH.</div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step s4">
+    <div class="step-num">4</div>
+    <div class="step-title">Inicia sesión en Fly.io desde la terminal</div>
+    <div class="step-desc">En PowerShell, navega a la carpeta del proyecto y autentícate:</div>
+    <div class="cmd-block">
+      <div class="cmd-line"><span class="prompt">$</span><span>cd C:\ruta\a\acc-mundial</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>fly auth login</span></div>
+    </div>
+    <div class="note">🌐 Se abrirá tu navegador. Inicia sesión con tu cuenta de Fly.io y regresa a la terminal.</div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step s5">
+    <div class="step-num">5</div>
+    <div class="step-title">¡Despliega! 🎉</div>
+    <div class="step-desc">Con un solo comando Fly.io construye y publica tu portal en la nube:</div>
+    <div class="cmd-block">
+      <div class="cmd-line"><span class="prompt">$</span><span>fly launch --name acc-mundial --no-deploy</span></div>
+      <div class="cmd-line"><span class="prompt">$</span><span>fly deploy</span></div>
+    </div>
+    <div class="note">⏳ El primer deploy tarda ~2-3 minutos. Verás logs en tiempo real. Cuando diga <code>✓ Machine started</code> ¡ya está en vivo!</div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-box">
+    <h2>¡Listo, tu portal está en internet! 🌐</h2>
+    <p>Fly.io te asigna una URL automáticamente. La verás al final del deploy:</p>
+    <div class="url-example">https://acc-mundial.fly.dev</div>
+    <p style="margin-top:1rem; font-size:0.85rem; color: var(--muted);">Para futuros cambios: edita <code>index.html</code>, haz commit y corre <code>fly deploy</code> de nuevo.</p>
+  </div>
+
+</div>
+</body>
+</html>
